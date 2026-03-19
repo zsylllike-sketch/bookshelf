@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>My Books</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<nav>
+  <a href="/search">Search</a>
+  <a href="/books">My Collection</a>
+  <form th:action="@{/logout}" method="post" style="display:inline">
+    <button type="submit">Logout</button>
+  </form>
+</nav>
+
+<div class="container">
+  <h1>My Book Collection</h1>
+
+  <p th:if="${books.empty}" class="empty-msg">No books in your collection
+    yet.</p>
+
+  <table th:if="${!books.empty}">
+    <tr>
+      <th>Title</th>
+      <th>Author</th>
+      <th>Publisher</th>
+      <th>Rating</th>
+      <th>Notes</th>
+      <th>Action</th>
+    </tr>
+    <tr th:each="book : ${books}">
+      <td th:text="${book.title}"></td>
+      <td th:text="${book.author}"></td>
+      <td th:text="${book.publisher}"></td>
+      <td th:text="${book.rating != null ? book.rating : '-'}"></td>
+      <td th:text="${book.notes != null ? book.notes : '-'}"></td>
+      <td class="action-cell">
+        <a th:href="@{/books/edit/{id}(id=${book.id})}">Edit</a>
+        <form th:action="@{/books/delete/{id}(id=${book.id})}"
+              method="post">
+          <button type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+  </table>
+</div>
+
+</body>
+</html>

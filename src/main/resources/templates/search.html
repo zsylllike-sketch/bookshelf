@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Search Books</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<nav>
+    <a href="/search">Search</a>
+    <a href="/books">My Collection</a>
+    <form th:action="@{/logout}" method="post" style="display:inline">
+        <button type="submit">Logout</button>
+    </form>
+</nav>
+
+<div class="container">
+    <h1>Search Books</h1>
+
+    <p th:if="${error}" class="error" th:text="${error}"></p>
+
+    <form action="/search/results" method="get" class="search-form">
+        <input type="text" name="q" placeholder="Search by title or author"
+               th:value="${query}"/>
+        <button type="submit">Search</button>
+    </form>
+
+    <div th:if="${results}">
+        <h2>Results</h2>
+        <table>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Publisher</th>
+                <th>Action</th>
+            </tr>
+            <tr th:each="book : ${results}">
+                <td th:text="${book['title']}"></td>
+                <td th:text="${book['author_name'] != null ? book['author_name'][0] : 'Unknown'}"></td>
+                <td th:text="${book['publisher'] != null ? book['publisher'][0] : 'Unknown'}"></td>
+                <td>
+                    <form th:action="@{/books/save}" method="post">
+                        <input type="hidden" name="title"
+                               th:value="${book['title']}"/>
+                        <input type="hidden" name="author"
+                               th:value="${book['author_name'] != null ? book['author_name'][0] : 'Unknown'}"/>
+                        <input type="hidden" name="publisher"
+                               th:value="${book['publisher'] != null ? book['publisher'][0] : 'Unknown'}"/>
+                        <button type="submit">Save</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
